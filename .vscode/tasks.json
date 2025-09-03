@@ -32,6 +32,22 @@
                 "isDefault": true
             },
             "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Build main02",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-g",
+                "main02.cpp",
+                "-o",
+                "main02.exe"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"]
         }
     ]
 }

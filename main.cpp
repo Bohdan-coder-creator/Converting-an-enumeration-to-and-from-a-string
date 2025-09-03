@@ -1,54 +1,35 @@
 #include <iostream>
 
-// gets tower height from user and returns it
-double getTowerHeight()
+int return5()
 {
-	std::cout << "Enter the height of the tower in meters: ";
-	double towerHeight{};
-	std::cin >> towerHeight;
-	return towerHeight;
-}
-
-// Returns ball height from ground after "seconds" seconds
-double calculateBallHeight(double towerHeight, int seconds)
-{
-	double gravity{ 9.8 };
-
-	// Using formula: [ s = u * t + (a * t^2) / 2 ], here u(initial velocity) = 0
-	double distanceFallen{ (gravity * (seconds * seconds)) / 2.0 };
-	double currentHeight{ towerHeight - distanceFallen };
-
-	return currentHeight;
-}
-
-// Prints ball height above ground
-void printBallHeight(double ballHeight, int seconds)
-{
-	if (ballHeight > 0.0)
-		std::cout << "At " << seconds << " seconds, the ball is at height: " << ballHeight << " meters\n";
-	else
-		std::cout << "At " << seconds << " seconds, the ball is on the ground.\n";
-}
-
-// Calculates the current ball height and then prints it
-// This is a helper function to make it easier to do this
-void printCalculatedBallHeight(double towerHeight, int seconds)
-{
-	double ballHeight{ calculateBallHeight(towerHeight, seconds) };
-	printBallHeight(ballHeight, seconds);
+    return 5;
 }
 
 int main()
 {
-	double towerHeight{ getTowerHeight() };
+    int x{};
+    const double d{};
 
-	printCalculatedBallHeight(towerHeight, 0);
-	printCalculatedBallHeight(towerHeight, 1);
-	printCalculatedBallHeight(towerHeight, 2);
-	printCalculatedBallHeight(towerHeight, 3);
-	printCalculatedBallHeight(towerHeight, 4);
-	printCalculatedBallHeight(towerHeight, 5);
+    int y { x }; // x is a modifiable lvalue expression
+    const double e { d }; // d is a non-modifiable lvalue expression
 
-	return 0;
+	int q{ 5 }; // 5 is an rvalue expression
+    const double w{ 1.2 }; // 1.2 is an rvalue expression
+
+    int e { q }; // x is a modifiable lvalue expression
+    const double r { d }; // d is a non-modifiable lvalue expression
+    int z { return5() }; // return5() is an rvalue expression (since the result is returned by value)
+
+    int c { q + 1 }; // x + 1 is an rvalue expression
+    int z { static_cast<int>(d) }; // the result of static casting d to an int is an rvalue expression
+    return 0;
 }
-// main01.cpp -->
+
+/*
+	Key insight
+
+	Lvalue expressions evaluate to an identifiable object.
+	Rvalue expressions evaluate to a value.
+
+	An assignment operation requires its left operand to be a modifiable lvalue expression.(main01.cpp -->>)
+*/

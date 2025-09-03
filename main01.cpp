@@ -1,65 +1,25 @@
 #include <iostream>
 
-// This function should not be made constexpr because output and input can only be done at runtime.
-// The versions of `operator<<` and `operator>>` that do output and input don't support constexpr.
-double getTowerHeight()
-{
-	std::cout << "Enter the height of the tower in meters: ";
-	double towerHeight{};
-	std::cin >> towerHeight;
-	return towerHeight;
-}
-
-// Returns height from ground after "seconds" seconds
-// This function is made constepxr because it just calculates a value from its inputs and return it.
-// Arithmetic can be done at compile-time, and no non-constexpr functions are called.
-// Reminder: A constexpr function can be evaluated at compile-time or runtime.
-//   If its arguments are constexpr, it can be called at compile-time.
-//   In this case, it's called at runtime because the argument for towerHeight isn't constexpr.
-// If a function can be made constexpr, it should be.
-// Remember: function parameters are not constexpr, even in a constexpr function
-constexpr double calculateBallHeight(double towerHeight, int seconds)
-{
-	constexpr double gravity{ 9.8 }; // constexpr because it's a compile-time constant
-
-	// Using formula: [ s = u * t + (a * t^2) / 2 ], here u(initial velocity) = 0
-	// These variables can't be constexpr since their initializers aren't constant expressions
-	const double distanceFallen{ (gravity * (seconds * seconds)) / 2.0 };
-	const double currentHeight{ towerHeight - distanceFallen };
-
-	return currentHeight;
-}
-
-// This function should not be made constexpr because output and input can only be done at runtime.
-// The versions of `operator<<` and `operator>>` that do output and input don't support constexpr.
-void printBallHeight(double ballHeight, int seconds)
-{
-	if (ballHeight > 0.0)
-		std::cout << "At " << seconds << " seconds, the ball is at height: " << ballHeight << " meters\n";
-	else
-		std::cout << "At " << seconds << " seconds, the ball is on the ground.\n";
-}
-
-// This function should not be made constexpr because output and input can only be done at runtime.
-// The versions of `operator<<` and `operator>>` that do output and input don't support constexpr.
-void printCalculatedBallHeight(double towerHeight, int seconds)
-{
-	// height can only be const (not constexpr) because its initializer is not a constant expression
-	const double ballHeight{ calculateBallHeight(towerHeight, seconds) };
-	printBallHeight(ballHeight, seconds);
-}
-
 int main()
 {
-	// towerHeight can only be const (not constexpr) because its initializer is not a constant expression
-	const double towerHeight{ getTowerHeight() };
+    int x{};
 
-	printCalculatedBallHeight(towerHeight, 0);
-	printCalculatedBallHeight(towerHeight, 1);
-	printCalculatedBallHeight(towerHeight, 2);
-	printCalculatedBallHeight(towerHeight, 3);
-	printCalculatedBallHeight(towerHeight, 4);
-	printCalculatedBallHeight(towerHeight, 5);
+    // Assignment requires the left operand to be a modifiable lvalue expression and the right operand to be an rvalue expression
+    x = 5; // valid: x is a modifiable lvalue expression and 5 is an rvalue expression
+    5 = x; // error: 5 is an rvalue expression and x is a modifiable lvalue expression
 
-	return 0;
+	int z{ 1 };
+    int y{ 2 };
+
+    z = y; // y is not an rvalue, but this is legal
+
+    return 0;
 }
+
+/*
+	An assignment operation requires its left operand to be a modifiable lvalue expression. 
+	The latter assignment (5 = x) fails because the left operand expression 5 is an rvalue, not a modifiable lvalue.
+
+	An lvalue will implicitly convert to an rvalue. This means an lvalue can be used anywhere an rvalue is expected.
+	An rvalue, on the other hand, will not implicitly convert to an lvalue.
+*/
