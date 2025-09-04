@@ -1,35 +1,16 @@
 #include <iostream>
 
-int return5()
-{
-    return 5;
-}
-
 int main()
 {
-    int x{};
-    const double d{};
+    int x { 5 };    // x is a normal integer variable
+    int& ref { x }; // ref is an lvalue reference variable that can now be used as an alias for variable x
 
-    int y { x }; // x is a modifiable lvalue expression
-    const double e { d }; // d is a non-modifiable lvalue expression
+    std::cout << x << '\n';  // print the value of x (5)
+    std::cout << ref << '\n'; // print the value of x via ref (5)
 
-	int q{ 5 }; // 5 is an rvalue expression
-    const double w{ 1.2 }; // 1.2 is an rvalue expression
-
-    int e { q }; // x is a modifiable lvalue expression
-    const double r { d }; // d is a non-modifiable lvalue expression
-    int z { return5() }; // return5() is an rvalue expression (since the result is returned by value)
-
-    int c { q + 1 }; // x + 1 is an rvalue expression
-    int z { static_cast<int>(d) }; // the result of static casting d to an int is an rvalue expression
     return 0;
 }
-
 /*
-	Key insight
-
-	Lvalue expressions evaluate to an identifiable object.
-	Rvalue expressions evaluate to a value.
-
-	An assignment operation requires its left operand to be a modifiable lvalue expression.(main01.cpp -->>)
+    In the above example, the type int& defines ref as an lvalue reference to an int, 
+    which we then initialize with lvalue expression x. Thereafter, ref and x can be used synonymously.
 */

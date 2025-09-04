@@ -2,24 +2,19 @@
 
 int main()
 {
-    int x{};
+    int x { 5 }; // normal integer variable
+    int& ref { x }; // ref is now an alias for variable x
 
-    // Assignment requires the left operand to be a modifiable lvalue expression and the right operand to be an rvalue expression
-    x = 5; // valid: x is a modifiable lvalue expression and 5 is an rvalue expression
-    5 = x; // error: 5 is an rvalue expression and x is a modifiable lvalue expression
+    std::cout << x << ref << '\n'; // print 55
 
-	int z{ 1 };
-    int y{ 2 };
+    x = 6; // x now has value 6
 
-    z = y; // y is not an rvalue, but this is legal
+    std::cout << x << ref << '\n'; // prints 66
+
+    ref = 7; // the object being referenced (x) now has value 7
+
+    std::cout << x << ref << '\n'; // prints 77
 
     return 0;
 }
-
-/*
-	An assignment operation requires its left operand to be a modifiable lvalue expression. 
-	The latter assignment (5 = x) fails because the left operand expression 5 is an rvalue, not a modifiable lvalue.
-
-	An lvalue will implicitly convert to an rvalue. This means an lvalue can be used anywhere an rvalue is expected.
-	An rvalue, on the other hand, will not implicitly convert to an lvalue.
-*/
+//  In the above example, ref is an alias for x, so we are able to change the value of x through either x or ref.
