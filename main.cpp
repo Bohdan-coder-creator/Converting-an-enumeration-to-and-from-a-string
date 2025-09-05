@@ -2,15 +2,26 @@
 
 int main()
 {
-    int x { 5 };    // x is a normal integer variable
-    int& ref { x }; // ref is an lvalue reference variable that can now be used as an alias for variable x
-
-    std::cout << x << '\n';  // print the value of x (5)
-    std::cout << ref << '\n'; // print the value of x via ref (5)
+    const int x { 5 };    // x is a non-modifiable lvalue
+    const int& ref { x }; // okay: ref is a an lvalue reference to a const value
 
     return 0;
 }
+
 /*
-    In the above example, the type int& defines ref as an lvalue reference to an int, 
-    which we then initialize with lvalue expression x. Thereafter, ref and x can be used synonymously.
+    Because lvalue references to const treat the object they are referencing as const, 
+    they can be used to access but not modify the value being referenced:
+    
+    #include <iostream>
+
+    int main()
+    {
+        const int x { 5 };    // x is a non-modifiable lvalue
+        const int& ref { x }; // okay: ref is a an lvalue reference to a const value
+
+        std::cout << ref << '\n'; // okay: we can access the const object
+        ref = 6;                  // error: we can not modify an object through a const reference
+
+        return 0;
+    }
 */
