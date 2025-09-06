@@ -1,16 +1,26 @@
+/*
+    Pass by reference can only accept modifiable lvalue arguments
+
+    Because a reference to a non-const value can only bind to a modifiable lvalue (essentially a non-const variable), this means that pass by reference only works with arguments that are modifiable lvalues. 
+    In practical terms, this significantly limits the usefulness of pass by reference to non-const, as it means we can not pass const variables or literals. 
+    For example:
+*/
 #include <iostream>
+
+void printValue(int& y) // y only accepts modifiable lvalues
+{
+    std::cout << y << '\n';
+}
 
 int main()
 {
-    short bombs { 1 };         // I can has bomb! (note: type is short)
+    int x { 5 };
+    printValue(x); // ok: x is a modifiable lvalue
 
-    const int& you { bombs };  // You can has bomb too (note: type is int&)
-    --bombs;                   // Bomb all gone
+    const int z { 5 };
+    printValue(z); // error: z is a non-modifiable lvalue
 
-    if (you)                   // You still has?
-    {
-        std::cout << "Bombs away!  Goodbye, cruel world.\n"; // Para bailar la bomba
-    }
+    printValue(5); // error: 5 is an rvalue
 
     return 0;
 }

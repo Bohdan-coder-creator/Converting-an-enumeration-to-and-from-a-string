@@ -1,27 +1,48 @@
+/*
+ When an object is passed by value, the function parameter receives a copy of the argument. 
+ This means that any changes to the value of the parameter are made to the copy of the argument, not the argument itself:
+*/
+
 #include <iostream>
 
-// Lvalue references to const can even bind to values of a different type, so long as those values can be implicitly converted to the reference type:
+void addOne(int y) // y is a copy of x
+{
+    ++y; // this modifies the copy of x, not the actual object x
+}
 
 int main()
 {
-    // case 1
-    const double& r1 { 5 };  // temporary double initialized with value 5, r1 binds to temporary
+    int x { 5 };
 
-    std::cout << r1 << '\n'; // prints 5
+    std::cout << "value = " << x << '\n';
 
-    // case 2
-    char c { 'a' };
-    const int& r2 { c };     // temporary int initialized with value 'a', r2 binds to temporary
+    addOne(x);
 
-    std::cout << r2 << '\n'; // prints 97 (since r2 is a reference to int)
+    std::cout << "value = " << x << '\n'; // x has not been modified
 
     return 0;
 }
 
 /*
-    In case 1, a temporary object of type double is created and initialized with int value 5. Then const double& r1 is bound to that temporary double object.
+However, since a reference acts identically to the object being referenced, when using pass by reference, any changes made to the reference parameter will affect the argument:
 
-    In case 2, a temporary object of type int is created and initialized with char value a. Then const int& r2 is bound to that temporary int object.
+#include <iostream>
 
-    In both cases, the type of the reference and the type of the temporary match.
+void addOne(int& y) // y is bound to the actual object x
+{
+    ++y; // this modifies the actual object x
+}
+
+int main()
+{
+    int x { 5 };
+
+    std::cout << "value = " << x << '\n';
+
+    addOne(x);
+
+    std::cout << "value = " << x << '\n'; // x has been modified
+
+    return 0;
+}
 */
