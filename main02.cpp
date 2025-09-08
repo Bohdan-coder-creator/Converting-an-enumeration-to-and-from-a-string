@@ -3,25 +3,22 @@
 int main()
 {
     int x{ 5 };
-    std::cout << x << '\n'; // print the value of variable x
+    int& ref { x };  // get a reference to x
+    int* ptr { &x }; // get a pointer to x
 
-    int* ptr{ &x }; // ptr holds the address of x
-    std::cout << *ptr << '\n'; // use dereference operator to print the value at the address that ptr is holding (which is x's address)
+    std::cout << x;
+    std::cout << ref;  // use the reference to print x's value (5)
+    std::cout << *ptr << '\n'; // use the pointer to print x's value (5)
 
-    return 0;
-}
+    ref = 6; // use the reference to change the value of x
+    std::cout << x;
+    std::cout << ref;  // use the reference to print x's value (6)
+    std::cout << *ptr << '\n'; // use the pointer to print x's value (6)
 
-// Much like the type of a reference has to match the type of object being referred to, the type of the pointer has to match the type of the object being pointed to:
-
-int main()
-{
-    int i{ 5 };
-    double d{ 7.0 };
-
-    int* iPtr{ &i };     // ok: a pointer to an int can point to an int object
-    int* iPtr2 { &d };   // not okay: a pointer to an int can't point to a double object
-    double* dPtr{ &d };  // ok: a pointer to a double can point to a double object
-    double* dPtr2{ &i }; // not okay: a pointer to a double can't point to an int object
+    *ptr = 7; // use the pointer to change the value of x
+    std::cout << x;
+    std::cout << ref;  // use the reference to print x's value (7)
+    std::cout << *ptr << '\n'; // use the pointer to print x's value (7)
 
     return 0;
 }

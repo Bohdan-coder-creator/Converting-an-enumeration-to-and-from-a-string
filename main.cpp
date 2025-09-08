@@ -1,27 +1,20 @@
-// A pointer is an object that holds a memory address (typically of another variable) as its value. This allows us to store the address of some other object to use later.
-/*
-    int;  // a normal int
-    int&; // an lvalue reference to an int value
-
-    int*; // a pointer to an int value (holds the address of an integer value)
-*/
 #include <iostream>
-
-int getValue(int y)
-{
-    return y; // print the value of variable x
-}
-
-int* getAddress(int &y)
-{
-    return &y; // print the memory address of variable x
-}
 
 int main()
 {
     int x{ 5 };
-    std::cout << getValue(x) << '\n';
-    std::cout << getAddress(x) << '\n';
+    int* ptr{ &x }; // ptr initialized to point at x
+
+    std::cout << *ptr << '\n'; // print the value at the address being pointed to (x's address)
+
+    int y{ 6 };
+    ptr = &y; // // change ptr to point at y
+
+    std::cout << *ptr << '\n'; // print the value at the address being pointed to (y's address)
 
     return 0;
 }
+/*
+    In the above example, we define pointer ptr, initialize it with the address of x, and dereference the pointer to print the value being pointed to (5). We then use the assignment operator to change the address that ptr is holding to the address of y. 
+    We then dereference the pointer again to print the value being pointed to (which is now 6).
+*/
