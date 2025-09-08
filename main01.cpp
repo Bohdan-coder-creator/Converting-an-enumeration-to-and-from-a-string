@@ -1,21 +1,22 @@
-/*
-    A function with multiple parameters can determine whether each parameter is passed by value or passed by reference individually.
+#include <iostream>
 
-    For example:
-*/
-
-#include <string>
-
-void foo(int a, int& b, const std::string& c)
+int main()
 {
+    int x { 5 };    // normal variable
+    int& ref { x }; // a reference to an integer (bound to x)
+
+    int* ptr;       // a pointer to an integer
+
+    return 0;
 }
 
 int main()
 {
-    int x { 5 };
-    const std::string s { "Hello, world!" };
+    int x{ 5 };
 
-    foo(5, x, s);
+    int* ptr;        // an uninitialized pointer (holds a garbage address)
+    int* ptr2{};     // a null pointer (we'll discuss these in the next lesson)
+    int* ptr3{ &x }; // a pointer initialized with the address of variable x
 
     return 0;
 }

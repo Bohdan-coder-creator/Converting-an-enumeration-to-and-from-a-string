@@ -1,19 +1,27 @@
+// A pointer is an object that holds a memory address (typically of another variable) as its value. This allows us to store the address of some other object to use later.
+/*
+    int;  // a normal int
+    int&; // an lvalue reference to an int value
+
+    int*; // a pointer to an int value (holds the address of an integer value)
+*/
 #include <iostream>
 
-void printRef(const int& y) // y is a const reference
+int getValue(int y)
 {
-    std::cout << y << '\n';
+    return y; // print the value of variable x
+}
+
+int* getAddress(int &y)
+{
+    return &y; // print the memory address of variable x
 }
 
 int main()
 {
-    int x { 5 };
-    printRef(x);   // ok: x is a modifiable lvalue, y binds to x
-
-    const int z { 5 };
-    printRef(z);   // ok: z is a non-modifiable lvalue, y binds to z
-
-    printRef(5);   // ok: 5 is rvalue literal, y binds to temporary int object
+    int x{ 5 };
+    std::cout << getValue(x) << '\n';
+    std::cout << getAddress(x) << '\n';
 
     return 0;
 }
