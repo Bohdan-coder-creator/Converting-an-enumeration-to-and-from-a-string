@@ -1,24 +1,23 @@
+/*
+    Checking for null pointers
+
+    Much like we can use a conditional to test Boolean values for true or false, we can use a conditional to test whether a pointer has value nullptr or not:
+*/
+
 #include <iostream>
 
 int main()
 {
-    int x{ 5 };
-    int& ref { x };  // get a reference to x
-    int* ptr { &x }; // get a pointer to x
+    int x { 5 };
+    int* ptr { &x };
 
-    std::cout << x;
-    std::cout << ref;  // use the reference to print x's value (5)
-    std::cout << *ptr << '\n'; // use the pointer to print x's value (5)
+    if (ptr == nullptr) // explicit test for equivalence
+        std::cout << "ptr is null\n";
+    else
+        std::cout << "ptr is non-null\n";
 
-    ref = 6; // use the reference to change the value of x
-    std::cout << x;
-    std::cout << ref;  // use the reference to print x's value (6)
-    std::cout << *ptr << '\n'; // use the pointer to print x's value (6)
-
-    *ptr = 7; // use the pointer to change the value of x
-    std::cout << x;
-    std::cout << ref;  // use the reference to print x's value (7)
-    std::cout << *ptr << '\n'; // use the pointer to print x's value (7)
+    int* nullPtr {};
+    std::cout << "nullPtr is " << (nullPtr==nullptr ? "null\n" : "non-null\n"); // explicit test for equivalence
 
     return 0;
 }

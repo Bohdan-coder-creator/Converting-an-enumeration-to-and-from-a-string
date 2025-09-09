@@ -1,22 +1,16 @@
-#include <iostream>
-
 int main()
 {
-    int x{ 5 };
-    int* ptr{ &x }; // initialize ptr with address of variable x
+    int* ptr { nullptr }; // can use nullptr to initialize a pointer to be a null pointer
 
-    std::cout << x << '\n';    // print x's value
-    std::cout << *ptr << '\n'; // print the value at the address that ptr is holding (x's address)
+    int value { 5 };
+    int* ptr2 { &value }; // ptr2 is a valid pointer
+    ptr2 = nullptr; // Can assign nullptr to make the pointer a null pointer
 
-    *ptr = 6; // The object at the address held by ptr (x) assigned value 6 (note that ptr is dereferenced here)
-
-    std::cout << x << '\n';
-    std::cout << *ptr << '\n'; // print the value at the address that ptr is holding (x's address)
+    someFunction(nullptr); // we can also pass nullptr to a function that has a pointer parameter
 
     return 0;
 }
 /*
-    When we use a pointer without a dereference (ptr), we are accessing the address held by the pointer. Modifying this (ptr = &y) changes what the pointer is pointing at.
-
-    When we dereference a pointer (*ptr), we are accessing the object being pointed at. Modifying this (*ptr = 6;) changes the value of the object being pointed at.
+    Much like the keywords true and false represent Boolean literal values, the nullptr keyword represents a null pointer literal. 
+    We can use nullptr to explicitly initialize or assign a pointer a null value.
 */
