@@ -1,12 +1,12 @@
+#include <iostream>
+
+// To declare a pointer to a const value, use the const keyword before the pointer’s data type:
 int main()
 {
-    int* ptr {}; // ptr is now a null pointer, and is not holding an address
+    const int x{ 5 };
+    const int* ptr { &x }; // okay: ptr is pointing to a "const int"
+
+    *ptr = 6; // not allowed: we can't change a const value
 
     return 0;
 }
-/*
-    Besides a memory address, there is one additional value that a pointer can hold: a null value. 
-    A null value (often shortened to null) is a special value that means something has no value. 
-    When a pointer is holding a null value, it means the pointer is not pointing at anything. 
-    Such a pointer is called a null pointer.
-*/
