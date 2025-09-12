@@ -1,24 +1,21 @@
-/*
-    When we pass an object by address, the function receives the address of the passed object, which it can access via dereferencing. 
-    Because this is the address of the actual argument object being passed (not a copy of the object), if the function parameter is a pointer to non-const, the function can modify the argument via the pointer parameter:
-*/
-
+// Pass by address… by reference
 #include <iostream>
 
-void changeValue(int* ptr) // note: ptr is a pointer to non-const in this example
+void nullify(int*& refptr) // refptr is now a reference to a pointer
 {
-    *ptr = 6; // change the value to 6
+    refptr = nullptr; // Make the function parameter a null pointer
 }
 
 int main()
 {
     int x{ 5 };
+    int* ptr{ &x }; // ptr points to x
 
-    std::cout << "x = " << x << '\n';
+    std::cout << "ptr is " << (ptr ? "non-null\n" : "null\n");
 
-    changeValue(&x); // we're passing the address of x to the function
+    nullify(ptr);
 
-    std::cout << "x = " << x << '\n';
-
+    std::cout << "ptr is " << (ptr ? "non-null\n" : "null\n");
     return 0;
 }
+// Because refptr is now a reference to a pointer, when ptr is passed as an argument, refptr is bound to ptr. This means any changes to refptr are made to ptr.

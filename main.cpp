@@ -1,28 +1,44 @@
+// One of the more common uses for pass by address is to allow a function to accept an “optional” argument. This is easier to illustrate by example than to describe:
+
 #include <iostream>
-#include <string>
 
-void printByValue(std::string val) // The function parameter is a copy of str
+void printIDNumber(const int *id=nullptr)
 {
-    std::cout << val << '\n'; // print the value via the copy
-}
-
-void printByReference(const std::string& ref) // The function parameter is a reference that binds to str
-{
-    std::cout << ref << '\n'; // print the value via the reference
-}
-
-void printByAddress(const std::string* ptr) // The function parameter is a pointer that holds the address of str
-{
-    std::cout << *ptr << '\n'; // print the value via the dereferenced pointer
+    if (id)
+        std::cout << "Your ID number is " << *id << ".\n";
+    else
+        std::cout << "Your ID number is not known.\n";
 }
 
 int main()
 {
-    std::string str{ "Hello, world!" };
+    printIDNumber(); // we don't know the user's ID yet
 
-    printByValue(str); // pass str by value, makes a copy of str
-    printByReference(str); // pass str by reference, does not make a copy of str
-    printByAddress(&str); // pass str by address, does not make a copy of str
+    int userid { 34 };
+    printIDNumber(&userid); // we know the user's ID now
+
+    return 0;
+}
+// However, in many cases, function overloading is a better alternative to achieve the same result:
+
+void printIDNumber()
+{
+    std::cout << "Your ID is not known\n";
+}
+
+void printIDNumber(int id)
+{
+    std::cout << "Your ID is " << id << "\n";
+}
+
+int main()
+{
+    printIDNumber(); // we don't know the user's ID yet
+
+    int userid { 34 };
+    printIDNumber(userid); // we know the user is 34
+
+    printIDNumber(62); // now also works with rvalue arguments
 
     return 0;
 }

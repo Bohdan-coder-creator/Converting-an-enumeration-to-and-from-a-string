@@ -1,31 +1,29 @@
-/*
-    Pass by const reference has a few other advantages over pass by address.
-
-    First, because an object being passed by address must have an address, only lvalues can be passed by address (as rvalues don’t have addresses). 
-    Pass by const reference is more flexible, as it can accept lvalues and rvalues:
-*/
+// std::nullptr_t
 #include <iostream>
+#include <cstddef> // for std::nullptr_t
 
-void printByValue(int val) // The function parameter is a copy of the argument
+void print(std::nullptr_t)
 {
-    std::cout << val << '\n'; // print the value via the copy
+    std::cout << "in print(std::nullptr_t)\n";
 }
 
-void printByReference(const int& ref) // The function parameter is a reference that binds to the argument
+void print(int*)
 {
-    std::cout << ref << '\n'; // print the value via the reference
-}
-
-void printByAddress(const int* ptr) // The function parameter is a pointer that holds the address of the argument
-{
-    std::cout << *ptr << '\n'; // print the value via the dereferenced pointer
+    std::cout << "in print(int*)\n";
 }
 
 int main()
 {
-    printByValue(5);     // valid (but makes a copy)
-    printByReference(5); // valid (because the parameter is a const reference)
-    printByAddress(&5);  // error: can't take address of r-value
+    print(nullptr); // calls print(std::nullptr_t)
+
+    int x { 5 };
+    int* ptr { &x };
+
+    print(ptr); // calls print(int*)
+
+    ptr = nullptr;
+    print(ptr); // calls print(int*) (since ptr has type int*)
 
     return 0;
 }
+// In the above example, the function call print(nullptr) resolves to the function print(std::nullptr_t) over print(int*) because it doesn’t require a conversion.
