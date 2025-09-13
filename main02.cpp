@@ -1,29 +1,23 @@
-// std::nullptr_t
+/*
+    If a parameter is passed into a function by reference, it’s safe to return that parameter by reference. 
+    This makes sense: in order to pass an argument to a function, the argument must exist in the scope of the caller. 
+    When the called function returns, that object must still exist in the scope of the caller.
+*/
 #include <iostream>
-#include <cstddef> // for std::nullptr_t
+#include <string>
 
-void print(std::nullptr_t)
+// Takes two std::string objects, returns the one that comes first alphabetically
+const std::string& firstAlphabetical(const std::string& a, const std::string& b)
 {
-    std::cout << "in print(std::nullptr_t)\n";
-}
-
-void print(int*)
-{
-    std::cout << "in print(int*)\n";
+	return (a < b) ? a : b; // We can use operator< on std::string to determine which comes first alphabetically
 }
 
 int main()
 {
-    print(nullptr); // calls print(std::nullptr_t)
+	std::string hello { "Hello" };
+	std::string world { "World" };
 
-    int x { 5 };
-    int* ptr { &x };
+	std::cout << firstAlphabetical(hello, world) << '\n';
 
-    print(ptr); // calls print(int*)
-
-    ptr = nullptr;
-    print(ptr); // calls print(int*) (since ptr has type int*)
-
-    return 0;
+	return 0;
 }
-// In the above example, the function call print(nullptr) resolves to the function print(std::nullptr_t) over print(int*) because it doesn’t require a conversion.

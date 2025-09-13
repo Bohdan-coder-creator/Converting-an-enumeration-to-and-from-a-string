@@ -1,21 +1,18 @@
-// Pass by address… by reference
+// Also note that if a program returns a dangling reference, the reference is left dangling before the copy is made, which will lead to undefined behavior:
 #include <iostream>
+#include <string>
 
-void nullify(int*& refptr) // refptr is now a reference to a pointer
+const std::string& getProgramName() // will return a const reference
 {
-    refptr = nullptr; // Make the function parameter a null pointer
+    const std::string programName{ "Calculator" }; // should be static const
+
+    return programName;
 }
 
 int main()
 {
-    int x{ 5 };
-    int* ptr{ &x }; // ptr points to x
+    std::string name { getProgramName() }; // makes a copy of a dangling reference
+    std::cout << "This program is named " << name << '\n'; // undefined behavior
 
-    std::cout << "ptr is " << (ptr ? "non-null\n" : "null\n");
-
-    nullify(ptr);
-
-    std::cout << "ptr is " << (ptr ? "non-null\n" : "null\n");
     return 0;
 }
-// Because refptr is now a reference to a pointer, when ptr is passed as an argument, refptr is bound to ptr. This means any changes to refptr are made to ptr.

@@ -1,44 +1,27 @@
-// One of the more common uses for pass by address is to allow a function to accept an “optional” argument. This is easier to illustrate by example than to describe:
-
+/*
+    In cases where we’re passing a class type back to the caller, we may (or may not) want to return by reference instead. Return by reference returns a reference that is bound to the object being returned, which avoids making a copy of the return value. 
+    To return by reference, we simply define the return value of the function to be a reference type:
+*/
 #include <iostream>
+#include <string>
 
-void printIDNumber(const int *id=nullptr)
+const std::string& getProgramName() // returns a const reference
 {
-    if (id)
-        std::cout << "Your ID number is " << *id << ".\n";
-    else
-        std::cout << "Your ID number is not known.\n";
+    static const std::string s_programName { "Calculator" }; // has static duration, destroyed at end of program
+
+    return s_programName;
+    /*
+    Using return by reference has one major caveat: the programmer must be sure that the object being referenced outlives the function returning the reference. Otherwise, the reference being returned will be left dangling (referencing an object that has been destroyed), and use of that reference will result in undefined behavior.
+    As example:
+    */
+    const std::string s_programName { "Calculator" }; // now a non-static local variable, destroyed when function ends
+
+    return s_programName;
 }
 
 int main()
 {
-    printIDNumber(); // we don't know the user's ID yet
-
-    int userid { 34 };
-    printIDNumber(&userid); // we know the user's ID now
-
-    return 0;
-}
-// However, in many cases, function overloading is a better alternative to achieve the same result:
-
-void printIDNumber()
-{
-    std::cout << "Your ID is not known\n";
-}
-
-void printIDNumber(int id)
-{
-    std::cout << "Your ID is " << id << "\n";
-}
-
-int main()
-{
-    printIDNumber(); // we don't know the user's ID yet
-
-    int userid { 34 };
-    printIDNumber(userid); // we know the user is 34
-
-    printIDNumber(62); // now also works with rvalue arguments
+    std::cout << "This program is named " << getProgramName();
 
     return 0;
 }

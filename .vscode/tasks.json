@@ -48,6 +48,22 @@
                 "isDefault": true
             },
             "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Build main03",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-g",
+                "main03.cpp",
+                "-o",
+                "main03.exe"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"]
         }
     ]
 }
