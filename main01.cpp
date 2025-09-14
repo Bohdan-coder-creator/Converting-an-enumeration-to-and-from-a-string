@@ -1,18 +1,32 @@
-// Also note that if a program returns a dangling reference, the reference is left dangling before the copy is made, which will lead to undefined behavior:
+//  A function parameter that is used only for the purpose of returning information back to the caller is called an out parameter.
+#include <cmath>    // for std::sin() and std::cos()
 #include <iostream>
-#include <string>
 
-const std::string& getProgramName() // will return a const reference
+// sinOut and cosOut are out parameters
+void getSinCos(double degrees, double& sinOut, double& cosOut)
 {
-    const std::string programName{ "Calculator" }; // should be static const
-
-    return programName;
+    // sin() and cos() take radians, not degrees, so we need to convert
+    constexpr double pi { 3.14159265358979323846 }; // the value of pi
+    double radians = degrees * pi / 180.0;
+    sinOut = std::sin(radians);
+    cosOut = std::cos(radians);
 }
 
 int main()
 {
-    std::string name { getProgramName() }; // makes a copy of a dangling reference
-    std::cout << "This program is named " << name << '\n'; // undefined behavior
+    double sin { 0.0 };
+    double cos { 0.0 };
+
+    double degrees{};
+    std::cout << "Enter the number of degrees: ";
+    std::cin >> degrees;
+
+    // getSinCos will return the sin and cos in variables sin and cos
+    getSinCos(degrees, sin, cos);
+
+    std::cout << "The sin is " << sin << '\n';
+    std::cout << "The cos is " << cos << '\n';
 
     return 0;
 }
+//  This function has one parameter degrees (whose argument is passed by value) as input, and “returns” two parameters (by reference) as output.

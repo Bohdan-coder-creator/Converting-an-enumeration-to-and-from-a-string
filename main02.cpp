@@ -1,23 +1,25 @@
-/*
-    If a parameter is passed into a function by reference, it’s safe to return that parameter by reference. 
-    This makes sense: in order to pass an argument to a function, the argument must exist in the scope of the caller. 
-    When the called function returns, that object must still exist in the scope of the caller.
-*/
 #include <iostream>
-#include <string>
 
-// Takes two std::string objects, returns the one that comes first alphabetically
-const std::string& firstAlphabetical(const std::string& a, const std::string& b)
+int getByValue()
 {
-	return (a < b) ? a : b; // We can use operator< on std::string to determine which comes first alphabetically
+    return 5;
+}
+
+void getByReference(int& x)
+{
+    x = 5;
 }
 
 int main()
 {
-	std::string hello { "Hello" };
-	std::string world { "World" };
+    // return by value
+    [[maybe_unused]] int x{ getByValue() }; // can use to initialize object
+    std::cout << getByValue() << '\n';      // can use temporary return value in expression
 
-	std::cout << firstAlphabetical(hello, world) << '\n';
+    // return by out parameter
+    int y{};                // must first allocate an assignable object
+    getByReference(y);      // then pass to function to assign the desired value
+    std::cout << y << '\n'; // and only then can we use that value
 
-	return 0;
+    return 0;
 }

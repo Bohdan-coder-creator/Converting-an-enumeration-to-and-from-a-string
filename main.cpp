@@ -1,27 +1,25 @@
 /*
-    In cases where we’re passing a class type back to the caller, we may (or may not) want to return by reference instead. Return by reference returns a reference that is bound to the object being returned, which avoids making a copy of the return value. 
-    To return by reference, we simply define the return value of the function to be a reference type:
+    In most cases, a function parameter is used only to receive an input from the caller. 
+    Parameters that are used only for receiving input from the caller are sometimes called in parameters.
 */
 #include <iostream>
-#include <string>
 
-const std::string& getProgramName() // returns a const reference
+void print(int x) // x is an in parameter
 {
-    static const std::string s_programName { "Calculator" }; // has static duration, destroyed at end of program
+    std::cout << x << '\n';
+}
 
-    return s_programName;
-    /*
-    Using return by reference has one major caveat: the programmer must be sure that the object being referenced outlives the function returning the reference. Otherwise, the reference being returned will be left dangling (referencing an object that has been destroyed), and use of that reference will result in undefined behavior.
-    As example:
-    */
-    const std::string s_programName { "Calculator" }; // now a non-static local variable, destroyed when function ends
-
-    return s_programName;
+void print(const std::string& s) // s is an in parameter
+{
+    std::cout << s << '\n';
 }
 
 int main()
 {
-    std::cout << "This program is named " << getProgramName();
+    print(5);
+    std::string s { "Hello, world!" };
+    print(s);
 
     return 0;
 }
+//  In-parameters are typically passed by value or by const reference.
