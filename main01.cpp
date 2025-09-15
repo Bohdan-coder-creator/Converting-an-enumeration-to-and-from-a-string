@@ -1,32 +1,11 @@
-//  A function parameter that is used only for the purpose of returning information back to the caller is called an out parameter.
-#include <cmath>    // for std::sin() and std::cos()
-#include <iostream>
+// If the initializer is a reference to const, the reference is dropped first (and then reapplied if applicable), and then any top-level const is dropped from the result.
+#include <string>
 
-// sinOut and cosOut are out parameters
-void getSinCos(double degrees, double& sinOut, double& cosOut)
-{
-    // sin() and cos() take radians, not degrees, so we need to convert
-    constexpr double pi { 3.14159265358979323846 }; // the value of pi
-    double radians = degrees * pi / 180.0;
-    sinOut = std::sin(radians);
-    cosOut = std::cos(radians);
-}
+const std::string& getConstRef(); // some function that returns a reference to const
 
 int main()
 {
-    double sin { 0.0 };
-    double cos { 0.0 };
-
-    double degrees{};
-    std::cout << "Enter the number of degrees: ";
-    std::cin >> degrees;
-
-    // getSinCos will return the sin and cos in variables sin and cos
-    getSinCos(degrees, sin, cos);
-
-    std::cout << "The sin is " << sin << '\n';
-    std::cout << "The cos is " << cos << '\n';
+    auto ref1{ getConstRef() }; // std::string (reference dropped, then top-level const dropped from result)
 
     return 0;
 }
-//  This function has one parameter degrees (whose argument is passed by value) as input, and “returns” two parameters (by reference) as output.

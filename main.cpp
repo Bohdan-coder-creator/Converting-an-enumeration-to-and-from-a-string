@@ -1,25 +1,12 @@
-/*
-    In most cases, a function parameter is used only to receive an input from the caller. 
-    Parameters that are used only for receiving input from the caller are sometimes called in parameters.
-*/
-#include <iostream>
+// In addition to dropping const, type deduction will also drop references:
+#include <string>
 
-void print(int x) // x is an in parameter
-{
-    std::cout << x << '\n';
-}
-
-void print(const std::string& s) // s is an in parameter
-{
-    std::cout << s << '\n';
-}
+std::string& getRef(); // some function that returns a reference
 
 int main()
 {
-    print(5);
-    std::string s { "Hello, world!" };
-    print(s);
+    auto ref { getRef() }; // type deduced as std::string (not std::string&)
 
     return 0;
 }
-//  In-parameters are typically passed by value or by const reference.
+// In the above example, variable ref is using type deduction. Although function getRef() returns a std::string&, the reference qualifier is dropped, so the type of ref is deduced as std::string.

@@ -1,25 +1,20 @@
+#include <string_view>
 #include <iostream>
 
-int getByValue()
-{
-    return 5;
-}
+constexpr std::string_view hello { "Hello" };   // implicitly const
 
-void getByReference(int& x)
+constexpr const std::string_view& getConstRef() // function is constexpr, returns a const std::string_view&
 {
-    x = 5;
+    return hello;
 }
 
 int main()
 {
-    // return by value
-    [[maybe_unused]] int x{ getByValue() }; // can use to initialize object
-    std::cout << getByValue() << '\n';      // can use temporary return value in expression
+    auto ref1{ getConstRef() };                  // std::string_view (reference dropped and top-level const dropped)
+    constexpr auto ref2{ getConstRef() };        // constexpr const std::string_view (reference dropped and top-level const dropped, constexpr applied, implicitly const)
 
-    // return by out parameter
-    int y{};                // must first allocate an assignable object
-    getByReference(y);      // then pass to function to assign the desired value
-    std::cout << y << '\n'; // and only then can we use that value
+    auto& ref3{ getConstRef() };                 // const std::string_view& (reference reapplied, low-level const not dropped)
+    constexpr const auto& ref4{ getConstRef() }; // constexpr const std::string_view& (reference reapplied, low-level const not dropped, constexpr applied)
 
     return 0;
 }
