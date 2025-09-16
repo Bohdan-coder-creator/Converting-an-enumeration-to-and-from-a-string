@@ -1,20 +1,33 @@
-#include <string_view>
+// Using std::optional as an optional function parameter
 #include <iostream>
+#include <optional>
 
-constexpr std::string_view hello { "Hello" };   // implicitly const
-
-constexpr const std::string_view& getConstRef() // function is constexpr, returns a const std::string_view&
+void printIDNumber(std::optional<const int> id = std::nullopt)
 {
-    return hello;
+    if (id)
+        std::cout << "Your ID number is " << *id << ".\n";
+    else
+        std::cout << "Your ID number is not known.\n";
 }
 
 int main()
 {
-    auto ref1{ getConstRef() };                  // std::string_view (reference dropped and top-level const dropped)
-    constexpr auto ref2{ getConstRef() };        // constexpr const std::string_view (reference dropped and top-level const dropped, constexpr applied, implicitly const)
+    printIDNumber(); // we don't know the user's ID yet
 
-    auto& ref3{ getConstRef() };                 // const std::string_view& (reference reapplied, low-level const not dropped)
-    constexpr const auto& ref4{ getConstRef() }; // constexpr const std::string_view& (reference reapplied, low-level const not dropped, constexpr applied)
+    int userid { 34 };
+    printIDNumber(userid); // we know the user's ID now
+
+    printIDNumber(62); // we can also pass an rvalue
 
     return 0;
 }
+/*
+    There are two advantages to this approach:
+
+    It effectively documents that the parameter is optional.
+    We can pass in an rvalue (since std::optional will make a copy).
+
+    However, because std::optional makes a copy of its argument, this becomes problematic when T is an expensive-to-copy type (like std::string). 
+    With normal function parameters, we worked around this by making the parameter a const lvalue reference, so that a copy would not be made. 
+    Unfortunately, as of C++23 std::optional does not support references.
+*/
