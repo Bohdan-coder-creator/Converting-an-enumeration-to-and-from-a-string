@@ -1,37 +1,25 @@
-// As an example of the latter, the reciprocal() function that follows returns value 0.0 (which can never otherwise occur) if the user passes in a semantically invalid argument for x:
 #include <iostream>
+#include <algorithm>
+#include <optional>
 
-// The reciprocal of x is 1/x, returns 0.0 if x=0
-double reciprocal(double x)
+void sort2(int& x, int& y)
 {
-    if (x == 0.0) // if x is semantically invalid
-       return 0.0; // return 0.0 as a sentinel to indicate an error occurred
-
-    return 1.0 / x;
-}
-
-void testReciprocal(double d)
-{
-     double result { reciprocal(d) };
-     std::cout << "The reciprocal of " << d << " is ";
-     if (result != 0.0)
-         std::cout << result << '\n';
-     else
-         std::cout << "undefined\n";
+    if(x > y)
+        std::swap(x, y);
 }
 
 int main()
 {
-    testReciprocal(5.0);
-    testReciprocal(-4.0);
-    testReciprocal(0.0);
+    int x { 7 };
+    int y { 5 };
+
+    std::cout << x << ' ' << y << '\n'; // should print 7 5
+
+    sort2(x, y); // make sure sort works when values need to be swapped
+    std::cout << x << ' ' << y << '\n'; // should print 5 7
+
+    sort2(x, y); // make sure sort works when values don't need to be swapped
+    std::cout << x << ' ' << y << '\n'; // should print 5 7
 
     return 0;
 }
-/*
-    While this is a fairly attractive solution, there are a number of potential downsides:
-
-    The programmer must know which sentinel value the function is using to indicate an error (and this value may differ for each function returning an error using this method).
-    A different version of the same function may use a different sentinel value.
-    This method does not work for functions where all possible sentinel values are valid return values.
-*/
