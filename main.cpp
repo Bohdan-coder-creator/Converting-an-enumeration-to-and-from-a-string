@@ -1,27 +1,24 @@
-/* 
-    C++ has two different categories of compound types that can be used to create program-defined types:
-    Enumerated types (including unscoped and scoped enumerations)
-    Class types (including structs, classes, and unions). 
-*/
-
-// Define a program-defined type named Fraction so the compiler understands what a Fraction is
-// (we'll explain what a struct is and how to use them later in this chapter)
-// This only defines what a Fraction type looks like, it doesn't create one
-struct Fraction
+#include <iostream>
+// Unscoped enumerations are defined via the enum keyword. Define a new unscoped enumeration named Color
+enum Color
 {
-	int numerator {};
-	int denominator {};
-};
+    // Here are the enumerators
+    // These symbolic constants define all the possible values this type can hold
+    // Each enumerator is separated by a comma, not a semicolon
+    red,
+    green,
+    blue, // trailing comma optional but recommended
+}; // the enum definition must end with a semicolon
 
-// Now we can make use of our Fraction type
 int main()
 {
-	Fraction f { 3, 4 }; // this actually instantiates a Fraction object named f
+    // Define a few variables of enumerated type Color
+    Color apple { red };   // my apple is red
+    Color shirt { green }; // my shirt is green
+    Color cup { blue };    // my cup is blue
 
-	return 0;
+    Color socks { white }; // error: white is not an enumerator of Color
+    Color hat { 2 };       // error: 2 is not an enumerator of Color
+
+    return 0;
 }
-/*
-    In this example, we’re using the struct keyword to define a new program-defined type named Fraction (in the global scope, so it can be used anywhere in the rest of the file). 
-    This doesn’t allocate any memory -- it just tells the compiler what a Fraction looks like, so we can allocate objects of a Fraction type later. 
-    Then, inside main(), we instantiate (and initialize) a variable of type Fraction named f.
-*/

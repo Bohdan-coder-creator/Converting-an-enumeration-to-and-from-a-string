@@ -64,6 +64,22 @@
                 "isDefault": true
             },
             "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Build main04",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-g",
+                "main04.cpp",
+                "-o",
+                "main04.exe"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"]
         }
     ]
 }
