@@ -1,23 +1,21 @@
-// Because enumerated types are distinct, enumerators defined as part of one enumerated type can’t be used with objects of another enumerated type:
-enum Pet
-{
-    cat,
-    dog,
-    pig,
-    whale,
-};
+// If an enumeration is zero-initialized (which happens when we use value-initialization), the enumeration will be given value 0, even if there is no corresponding enumerator with that value.
+#include <iostream>
 
-enum Color
+enum Animal
 {
-    black,
-    red,
-    blue,
+    cat = -3,    // -3
+    dog,         // -2
+    pig,         // -1
+    // note: no enumerator with value 0 in this list
+    horse = 5,   // 5
+    giraffe = 5, // 5
+    chicken,     // 6
 };
 
 int main()
 {
-    Pet myPet { black }; // compile error: black is not an enumerator of Pet
-    Color shirt { pig }; // compile error: pig is not an enumerator of Color
+    Animal a {}; // value-initialization zero-initializes a to value 0
+    std::cout << a; // prints 0
 
     return 0;
 }

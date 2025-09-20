@@ -1,27 +1,24 @@
-// Commonly defined enumerations include days of the week, the cardinal directions, and the suits in a deck of cards:
-enum DaysOfWeek
+//  Even though enumerations store integral values, they are not considered to be an integral type (they are a compound type). 
+//  However, an unscoped enumeration will implicitly convert to an integral value.
+#include <iostream>
+
+enum Color
 {
-    sunday,
-    monday,
-    tuesday,
-    wednesday,
-    thursday,
-    friday,
-    saturday,
+    black, // assigned 0
+    red, // assigned 1
+    blue, // assigned 2
+    green, // assigned 3
+    white, // assigned 4
+    cyan, // assigned 5
+    yellow, // assigned 6
+    magenta, // assigned 7
 };
 
-enum CardinalDirections
+int main()
 {
-    north,
-    east,
-    south,
-    west,
-};
+    Color shirt{ blue };
 
-enum CardSuits
-{
-    clubs,
-    diamonds,
-    hearts,
-    spades,
-};
+    std::cout << "Your shirt is " << shirt << '\n'; // what does this do?
+
+    return 0;
+}

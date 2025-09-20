@@ -1,24 +1,33 @@
-#include <iostream>
-// Unscoped enumerations are defined via the enum keyword. Define a new unscoped enumeration named Color
+/*
+    When we define an enumeration, each enumerator is automatically associated with an integer value based on its position in the enumerator list. 
+    By default, the first enumerator is given the integral value 0, and each subsequent enumerator has a value one greater than the previous enumerator:
+*/
 enum Color
 {
-    // Here are the enumerators
-    // These symbolic constants define all the possible values this type can hold
-    // Each enumerator is separated by a comma, not a semicolon
-    red,
-    green,
-    blue, // trailing comma optional but recommended
-}; // the enum definition must end with a semicolon
+    black,   // 0
+    red,     // 1
+    blue,    // 2
+    green,   // 3
+    white,   // 4
+    cyan,    // 5
+    yellow,  // 6
+    magenta, // 7
+};
 
 int main()
 {
-    // Define a few variables of enumerated type Color
-    Color apple { red };   // my apple is red
-    Color shirt { green }; // my shirt is green
-    Color cup { blue };    // my cup is blue
-
-    Color socks { white }; // error: white is not an enumerator of Color
-    Color hat { 2 };       // error: 2 is not an enumerator of Color
+    Color shirt{ blue }; // shirt actually stores integral value 2
 
     return 0;
 }
+//  It is possible to explicitly define the value of enumerators. These integral values can be positive or negative, and can share the same value as other enumerators. 
+//  Any non-defined enumerators are given a value one greater than the previous enumerator.
+enum Animal
+{
+    cat = -3,    // values can be negative
+    dog,         // -2
+    pig,         // -1
+    horse = 5,
+    giraffe = 5, // shares same value as horse
+    chicken,     // 6
+};
