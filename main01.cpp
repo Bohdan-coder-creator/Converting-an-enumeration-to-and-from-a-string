@@ -1,21 +1,52 @@
-// If an enumeration is zero-initialized (which happens when we use value-initialization), the enumeration will be given value 0, even if there is no corresponding enumerator with that value.
 #include <iostream>
+#include <optional> // for std::optional
+#include <string>
+#include <string_view>
 
-enum Animal
+enum Pet
 {
-    cat = -3,    // -3
-    dog,         // -2
-    pig,         // -1
-    // note: no enumerator with value 0 in this list
-    horse = 5,   // 5
-    giraffe = 5, // 5
-    chicken,     // 6
+    cat,   // 0
+    dog,   // 1
+    pig,   // 2
+    whale, // 3
 };
+
+constexpr std::string_view getPetName(Pet pet)
+{
+    switch (pet)
+    {
+    case cat:   return "cat";
+    case dog:   return "dog";
+    case pig:   return "pig";
+    case whale: return "whale";
+    default:    return "???";
+    }
+}
+
+constexpr std::optional<Pet> getPetFromString(std::string_view sv)
+{
+    // We can only switch on an integral value (or enum), not a string
+    // so we have to use if-statements here
+    if (sv == "cat")   return cat;
+    if (sv == "dog")   return dog;
+    if (sv == "pig")   return pig;
+    if (sv == "whale") return whale;
+
+    return {};
+}
 
 int main()
 {
-    Animal a {}; // value-initialization zero-initializes a to value 0
-    std::cout << a; // prints 0
+    std::cout << "Enter a pet: cat, dog, pig, or whale: ";
+    std::string s{};
+    std::cin >> s;
+
+    std::optional<Pet> pet { getPetFromString(s) };
+
+    if (!pet)
+        std::cout << "You entered an invalid pet\n";
+    else
+        std::cout << "You entered: " << getPetName(*pet) << '\n';
 
     return 0;
 }
