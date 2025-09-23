@@ -1,5 +1,6 @@
 #include <iostream>
-#include <optional> // for std::optional
+#include <limits>
+#include <optional>
 #include <string>
 #include <string_view>
 
@@ -25,8 +26,6 @@ constexpr std::string_view getPetName(Pet pet)
 
 constexpr std::optional<Pet> getPetFromString(std::string_view sv)
 {
-    // We can only switch on an integral value (or enum), not a string
-    // so we have to use if-statements here
     if (sv == "cat")   return cat;
     if (sv == "dog")   return dog;
     if (sv == "pig")   return pig;
@@ -35,18 +34,44 @@ constexpr std::optional<Pet> getPetFromString(std::string_view sv)
     return {};
 }
 
+// pet is an in/out parameter
+std::istream& operator>>(std::istream& in, Pet& pet)
+{
+    std::string s{};
+    in >> s; // get input string from user
+
+    std::optional<Pet> match { getPetFromString(s) };
+    if (match) // if we found a match
+    {
+        pet = *match; // dereference std::optional to get matching enumerator
+        return in;
+    }
+
+    // We didn't find a match, so input must have been invalid
+    // so we will set input stream to fail state
+    in.setstate(std::ios_base::failbit);
+
+    // On an extraction failure, operator>> zero-initializes fundamental types
+    // Uncomment the following line to make this operator do the same thing
+    // pet = {};
+
+    return in;
+}
+
 int main()
 {
     std::cout << "Enter a pet: cat, dog, pig, or whale: ";
-    std::string s{};
-    std::cin >> s;
+    Pet pet{};
+    std::cin >> pet;
 
-    std::optional<Pet> pet { getPetFromString(s) };
-
-    if (!pet)
-        std::cout << "You entered an invalid pet\n";
+    if (std::cin) // if we found a match
+        std::cout << "You chose: " << getPetName(pet) << '\n';
     else
-        std::cout << "You entered: " << getPetName(*pet) << '\n';
+    {
+        std::cin.clear(); // reset the input stream to good
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "Your pet was not valid\n";
+    }
 
     return 0;
 }
